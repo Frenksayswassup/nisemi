@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8">
+<title>Nisemi udhëtime grupi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Udhëtime në grup nga Tirana: paketa me çmime për person, atraksione, evente dhe ku të hash.">
+<meta property="og:title" content="Nisemi udhëtime grupi">
+<meta property="og:description" content="Udhëtime në grup nga Tirana: paketa me çmime për person, atraksione, evente dhe ku të hash.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23ffcb3d'/><path d='M7 18l18-7-6 13-3-5z' fill='%231a2670'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600&display=swap"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/window-seat.css">
+</head><body>
+
+<header id="top">
+<nav class="in"><b class="logo">Nisemi</b><div class="links"><a href="#oferta" data-t="n1">Oferta</a><a href="#shiko" data-t="n4">Atraksione</a><a href="#evente" data-t="n5">Evente</a><a href="#guida" data-t="n2">Guida</a><a href="#ushqim" data-t="n3">Ushqim</a><a href="#suvenire" data-t="n6">Suvenire</a></div>
+<div class="lang" role="group" aria-label="Gjuha / Language"><button type="button" data-l="sq">SQ</button><button type="button" data-l="en">EN</button></div></nav>
+<div class="in hero">
+<div class="hx"><h1 id="h1">Ku shkojmë <em>nga Tirana?</em></h1><p class="hl" data-t="hl"></p><div class="cities" id="cities"></div><div class="seat-hud" id="seatHud"></div></div>
+<div class="spot" id="spot"><div class="sky" id="seat"></div></div>
+</div>
+<div class="in tripwrap"><form id="f" class="trip">
+<div><label for="people" data-t="people">Persona</label><div class="step"><button type="button" data-s="people,-1" aria-label="−1">−</button><input id="people" type="number" inputmode="numeric" min="1" max="50"><button type="button" data-s="people,1" aria-label="+1">+</button></div></div>
+<div><label for="nights" data-t="nights">Netë</label><div class="step"><button type="button" data-s="nights,-1" aria-label="−1">−</button><input id="nights" type="number" inputmode="numeric" min="1" max="21"><button type="button" data-s="nights,1" aria-label="+1">+</button></div></div>
+<div><label for="date" data-t="date">Nisja</label><input id="date" type="date"></div>
+<div><label for="budget" data-t="budget">Buxheti për person (€)</label><input id="budget" type="number" inputmode="numeric" min="0" max="9999" step="10"></div>
+<a class="find" href="#oferta" data-t="findb">Llogarit udhëtimin</a>
+</form></div>
+</header>
+
+<main>
+<section class="band" id="special" hidden><div class="sechead"><div><p class="eyebrow" data-t="ey1"></p><h2 id="sh"></h2></div><div class="arrows"><button type="button" data-scroll="offers,-1" aria-label="‹">‹</button><button type="button" data-scroll="offers,1" aria-label="›">›</button></div></div><div class="offers rail" id="offers"></div></section>
+
+<section class="band" id="oferta"><div class="sechead"><div><p class="eyebrow" data-t="n1"></p><h2 id="oh"></h2><p class="lead" id="os"></p></div></div><button type="button" id="deal" hidden></button><div class="packs" id="packs"></div><p class="note" id="note"></p></section>
+
+<section class="band" id="shiko"><div class="sechead"><div><p class="eyebrow" data-t="n4"></p><h2 id="ah"></h2><p class="lead" data-t="as">Vendet më të njohura dhe çfarë mund të bësh në secilin.</p></div><div class="arrows"><button type="button" data-scroll="sights,-1" aria-label="‹">‹</button><button type="button" data-scroll="sights,1" aria-label="›">›</button></div></div><p class="ask" data-t="interest"></p><div class="cats" id="cats"></div><button type="button" id="suggest" hidden></button><div class="sights rail" id="sights"></div><p class="note" data-t="credit"></p></section>
+
+<section class="band" id="evente"><div class="sechead"><div><p class="eyebrow" data-t="n5"></p><h2 id="eh"></h2><p class="lead" id="es"></p></div><div class="arrows"><button type="button" data-scroll="evs,-1" aria-label="‹">‹</button><button type="button" data-scroll="evs,1" aria-label="›">›</button></div></div><ul class="evs rail" id="evs"></ul></section>
+
+<section class="band" id="krahaso"><div class="sechead"><div><p class="eyebrow" data-t="ey2"></p><h2 id="ch"></h2><p class="lead" data-t="cs">Paketa ekonomike për person, me të njëjtin grup dhe të njëjtat netë. Shtyp një qytet për ta hapur.</p></div></div><div class="bars" id="bars"></div></section>
+
+<div class="split">
+<section class="band" id="guida"><p class="eyebrow" data-t="n2"></p><h2 id="gh"></h2><p class="lead" id="gs">Guida private ka çmim fiks për grupin, prandaj bëhet më e lirë për person sa më shumë të jeni.</p><ul class="gl" id="gl"></ul><a class="link" id="gv" target="_blank" rel="noopener"></a></section>
+<section class="band" id="ushqim"><p class="eyebrow" data-t="n3"></p><h2 id="fh"></h2><div class="two"><div><h3 data-t="dish">Provo këto</h3><ul id="dishes"></ul></div><div><h3 data-t="area">Lagjet ku hahet mirë</h3><ul id="areas"></ul></div></div></section>
+</div>
+
+<section class="band" id="suvenire"><div class="sechead"><div><p class="eyebrow" data-t="n6"></p><h2 id="svh"></h2><p class="lead" data-t="svs"></p></div></div>
+<div class="svgrid"><div><h3 data-t="svbuy"></h3><ol class="svl" id="svl"></ol></div><div><h3 data-t="svwhere"></h3><ul class="shl" id="shl"></ul></div></div>
+<button type="button" id="svcopy"></button><p class="note" data-t="svnote"></p></section>
+</main>
+<footer class="foot"><div class="fin"><h2 data-t="fdest"></h2><ul class="fcities" id="fcities"></ul><div class="fbot"><b class="logo">Nisemi</b><span data-t="foot"></span></div></div></footer>
+
+<dialog id="book" aria-labelledby="bkh">
+<form id="bkf" novalidate>
+<p class="eyebrow" data-t="bkey"></p><h2 id="bkh" data-t="bkh"></h2>
+<p class="bksum" id="bksum"></p>
+<label><span data-t="bkname"></span><input id="bkname" required maxlength="80" autocomplete="name"></label>
+<label><span data-t="bkphone"></span><input id="bkphone" required type="tel" maxlength="30" autocomplete="tel" inputmode="tel"></label>
+<label><span data-t="bkemail"></span><input id="bkemail" type="email" maxlength="120" autocomplete="email"></label>
+<label><span data-t="bkmsg"></span><textarea id="bkmsg" maxlength="1000" rows="3"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Website<input id="bkweb" tabindex="-1" autocomplete="off"></label></div>
+<p class="note" data-t="bknote"></p>
+<p class="bkerr" id="bkerr" role="alert"></p>
+<div class="bkacts"><button type="submit" class="bkgo" data-t="bksend"></button><button type="button" class="bkno" data-close data-t="bkcancel"></button></div>
+</form>
+<div class="bkok" id="bkok" hidden><h2 data-t="bkokh"></h2><p data-t="bkokp"></p><button type="button" class="bkgo" data-close data-t="bkdone"></button></div>
+</dialog>
+
+<script src="/window-seat.js"></script><script src="/app.js"></script></body></html>

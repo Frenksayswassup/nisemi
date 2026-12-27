@@ -1,0 +1,57 @@
+/* Window Seat (public/window-seat.js): a real cabin photo fills the hero; behind its cut-out glass sit the
+   live satellite view and a real wing. Positions of the photo, glass and wing are set by the script. */
+.ws{position:absolute;inset:0;overflow:hidden;background:#15181b}
+.ws-cabin,.ws-wing{position:absolute;display:block;max-width:none;pointer-events:none;user-select:none}
+/* The photo's edges fade out in the file itself, so it never shows a hard edge on wide or tall screens */
+.ws-cabin{animation:ws-turb 7s ease-in-out infinite}
+.ws-wing{transform-origin:100% 40%;animation:ws-flex 3.8s ease-in-out infinite alternate}
+.ws-view{position:absolute;overflow:hidden;background:#dde7f1} /* same as the map's horizon colour */
+.ws .ws-map{position:absolute;inset:0;width:100%;height:100%} /* beats .maplibregl-map{position:relative}, which loads later */
+.ws-map canvas{outline:none}
+.ws-glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 30%,transparent 50%,transparent 75%,rgba(255,255,255,.07))}
+/* White-out while flying through a cloud between places */
+.ws-whiteout{position:absolute;inset:0;pointer-events:none;opacity:0;overflow:hidden;transition:opacity .9s ease-in-out;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#f1f4f8 55%,#d6e0eb 100%)}
+.ws-whiteout.on{opacity:1}
+.ws-whiteout i{position:absolute;inset:-30%;opacity:.9;filter:blur(8px);animation:ws-drift 5s linear infinite;
+  background:radial-gradient(circle at 20% 30%,#fff 0 12%,transparent 30%),radial-gradient(circle at 70% 60%,#f4f7fb 0 14%,transparent 32%),radial-gradient(circle at 45% 80%,#e3ebf4 0 10%,transparent 28%)}
+.ws-whiteout i:nth-child(2){animation-duration:3.6s;animation-delay:-1.5s;opacity:.7}
+.ws-whiteout i:nth-child(3){animation-duration:7s;animation-delay:-3s;opacity:.6}
+.ws-whiteout:not(.on) i{animation-play-state:paused}
+@keyframes ws-drift{from{transform:translateX(-35%)}to{transform:translateX(35%)}}
+@keyframes ws-turb{0%,100%{transform:translate(0,0)}22%{transform:translate(.8px,-1.2px)}47%{transform:translate(-.7px,.9px)}71%{transform:translate(.5px,-.6px)}}
+@keyframes ws-flex{from{transform:rotate(-.25deg) translateY(.5px)}to{transform:rotate(.3deg) translateY(-.8px)}}
+.ws-shade{display:none}
+
+.ws-attrib{margin:10px 0 0;font-size:10.5px;line-height:1.4;color:rgba(255,255,255,.5)}
+.ws-paused .ws-cabin,.ws-paused .ws-wing,.ws-paused .ws-dot,.ws-paused .ws-pin::after{animation-play-state:paused}
+
+/* Flight read-out and buttons: four outlined cards next to the headline (title at the top, detail at the bottom) */
+.ws-hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:auto;padding-top:32px;max-width:620px}
+.ws-hud>.ws-label,.ws-hud>.ws-route,.ws-hud>.ws-ticker,.ws-hud>.ws-actions{border:1px solid var(--ink);border-radius:18px;padding:18px 20px;min-height:148px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;margin:0}
+.ws-label{position:relative;transition:opacity .5s}
+.ws-label:not(.show){opacity:.4}
+.ws-name{font-family:var(--display);font-size:clamp(30px,2.6vw,40px);font-weight:400;line-height:1}
+.ws-country{color:var(--muted);font-size:15px}
+.ws-pin{position:absolute;right:20px;top:24px;width:8px;height:8px;border-radius:50%;background:var(--hot)}
+.ws-pin::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--hot);animation:ws-ping 2.4s ease-out infinite}
+@keyframes ws-ping{from{transform:scale(.5);opacity:.8}to{transform:scale(1.5);opacity:0}}
+.ws-route,.ws-hud>.ws-route{display:grid;grid-template-columns:auto 1fr auto;align-content:space-between;align-items:center;gap:10px;font-size:15px;font-weight:500;letter-spacing:.06em}
+.ws-route svg{width:100%;height:16px;overflow:visible}
+.ws-route path{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1.2;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.ws-dot{fill:var(--hot);offset-path:path('M3 11Q30 -4 57 11');animation:ws-route 6s ease-in-out infinite}
+@keyframes ws-route{from{offset-distance:0%}to{offset-distance:100%}}
+.ws-info{grid-column:1/-1;align-self:end;letter-spacing:0;font-weight:400;color:var(--muted)}
+.ws-ticker{font:400 14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ws-ticker span{display:block}
+.ws-ticker:not(:has(span:not(:empty)))::before{content:"···";color:var(--muted)}
+.ws-actions{align-items:stretch}
+.ws-cta{border:0;border-radius:999px;background:var(--hot);color:var(--on);font-weight:500;font-size:15px;padding:12px 20px;min-height:48px}
+.ws-cta:hover{filter:brightness(1.1)}
+.ws-play{order:-1;align-self:flex-start;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;background:none;color:var(--ink);padding:0}
+.ws-play svg{width:14px;height:14px;fill:currentColor}
+.ws-play:hover{background:var(--ink);color:var(--bg)}
+.ws-attrib{grid-column:1/-1;margin:4px 0 0;font-size:11px;line-height:1.4;color:var(--muted)}
+.ws-hud :focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+@media (max-width:420px){.ws-hud>.ws-label,.ws-hud>.ws-route,.ws-hud>.ws-ticker,.ws-hud>.ws-actions{min-height:128px;padding:16px}}
+
+@media (prefers-reduced-motion:reduce){.ws *,.ws-hud *{transition-duration:.01ms!important;animation:none!important}}

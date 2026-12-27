@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8">
+<title>Nisemi Admin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/admin.css">
+</head><body>
+
+<section id="login" hidden>
+<form id="lf" class="card">
+<h1>Nisemi Admin</h1>
+<p id="lmsg">Shkruaj fjalëkalimin e adminit.</p>
+<label for="pw">Fjalëkalimi</label><input id="pw" type="password" autocomplete="current-password" required>
+<button type="submit">Hyr</button>
+</form>
+</section>
+
+<section id="app" hidden>
+<header><b>Nisemi Admin</b><nav id="tabs" role="tablist"></nav><a href="/" target="_blank" rel="noopener">Hap faqen</a><button type="button" id="out">Dil</button></header>
+<main>
+<div class="bar"><h1 id="title"></h1><label class="cf">Destinacioni <select id="cityFilter"></select></label><button type="button" id="add" class="primary"></button></div>
+<p class="hint" id="hint"></p>
+<form id="ef" class="card" hidden novalidate><h2 id="ft"></h2><div class="grid" id="fields"></div><p class="err" id="err" role="alert"></p>
+<div class="acts"><button type="submit" class="primary">Ruaj</button><button type="button" id="cancel">Anulo</button></div></form>
+<table><thead id="th"></thead><tbody id="rows"></tbody></table>
+</main>
+</section>
+
+<div id="toast" role="status"></div>
+<script src="/admin.js"></script></body></html>
